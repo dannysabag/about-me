@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danny Sabag | Backend Engineer & Coffee Artisan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --espresso: #1a0f0a;
+            --dark-roast: #2d1810;
+            --medium-roast: #5c3d2e;
+            --cream: #f4e8d8;
+            --foam: #fffbf5;
+            --steam: rgba(244, 232, 216, 0.1);
+            --accent: #d4a574;
+            --code-green: #7ed321;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--espresso);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Animated coffee steam background */
+        .steam-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        
+        .steam {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to top, transparent, var(--steam), transparent);
+            animation: rise 8s infinite ease-in;
+        }
+        
+        .steam:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .steam:nth-child(2) { left: 40%; animation-delay: 2s; }
+        .steam:nth-child(3) { left: 60%; animation-delay: 4s; }
+        .steam:nth-child(4) { left: 80%; animation-delay: 6s; }
+        
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        header {
+            padding: 60px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+        
+        .logo::before {
+            content: '> ';
+            color: var(--code-green);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+            margin-bottom: 120px;
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 700px;
+        }
+        
+        .title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--foam) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+        
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+        
+        .description {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.7s forwards;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.9s forwards;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            color: var(--cream);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .btn:hover {
+            color: var(--espresso);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--espresso);
+        }
+        
+        .btn-primary::before {
+            background: var(--cream);
+        }
+        
+        /* Coffee Cup Visual */
+        .coffee-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1.5s ease-out 0.5s both;
+        }
+        
+        .cup {
+            width: 280px;
+            height: 320px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .cup-body {
+            width: 100%;
+            height: 85%;
+            background: linear-gradient(135deg, var(--dark-roast) 0%, var(--medium-roast) 100%);
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            border: 3px solid var(--accent);
+            box-shadow: 0 20px 60px rgba(212, 165, 116, 0.3);
+        }
+        
+        .coffee-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 75%;
+            background: linear-gradient(180deg, var(--medium-roast) 0%, var(--dark-roast) 100%);
+            border-radius: 0 0 37px 37px;
+            animation: fillUp 2s ease-out 1s both;
+        }
+        
+        .crema {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 30px;
+            background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: cremaAppear 1s ease-out 2.5s forwards;
+        }
+        
+        .handle {
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 100px;
+            border: 3px solid var(--accent);
+            border-left: none;
+            border-radius: 0 50px 50px 0;
+        }
+        
+        .code-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--code-green);
+            opacity: 0;
+            animation: particleFloat 4s infinite ease-in-out;
+        }
+        
+        .particle:nth-child(1) { left: -40px; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { right: -40px; top: 40%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: -50px; top: 60%; animation-delay: 2s; }
+        .particle:nth-child(4) { right: -50px; top: 80%; animation-delay: 3s; }
+        
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 0.6; transform: translateY(-20px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes fillUp {
+            from { height: 0%; }
+            to { height: 75%; }
+        }
+        
+        @keyframes cremaAppear {
+            from { opacity: 0; transform: translateX(-50%) scale(0.8); }
+            to { opacity: 0.8; transform: translateX(-50%) scale(1); }
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            margin-bottom: 120px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 60px;
+            color: var(--foam);
+            letter-spacing: 2px;
+        }
+        
+        .section-title span {
+            color: var(--accent);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background: linear-gradient(135deg, var(--dark-roast), var(--medium-roast));
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .skill-card:hover::before {
+            left: 100%;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .skill-card:nth-child(1) .skill-icon { animation-delay: 0s; }
+        .skill-card:nth-child(2) .skill-icon { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) .skill-icon { animation-delay: 0.4s; }
+        .skill-card:nth-child(4) .skill-icon { animation-delay: 0.6s; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .skill-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .skill-list {
+            list-style: none;
+            font-size: 1rem;
+            line-height: 2;
+        }
+        
+        .skill-list li::before {
+            content: '▹ ';
+            color: var(--code-green);
+            margin-right: 8px;
+        }
+        
+        /* Dual Identity Section */
+        .dual-identity {
+            margin-bottom: 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .identity-card {
+            background: linear-gradient(135deg, rgba(26, 15, 10, 0.8), rgba(45, 24, 16, 0.8));
+            border: 2px solid var(--accent);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .identity-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .identity-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .identity-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--code-green);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .identity-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--foam);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        
+        .identity-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .identity-highlight {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-size: 0.95rem;
+            line-height: 2;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            margin: 100px 0;
+            padding: 60px 0;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--cream);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .footer-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--foam);
+        }
+        
+        .footer-text {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--cream);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--espresso);
+            transform: translateY(-5px) rotate(5deg);
+        }
+        
+        .copyright {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: rgba(244, 232, 216, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 60px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+            
+            .dual-identity {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="steam-bg">
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">DANNY.SABAG</div>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="title">Backend<br>Engineer<br>& Coffee<br>Artisan</h1>
+                <p class="subtitle">// Senior Staff Engineer</p>
+                <p class="description">
+                    Building scalable systems with the precision of a perfect espresso pull. 
+                    11 years crafting robust backends, distributed architectures, and data pipelines. 
+                    By day: optimizing microservices. By dawn: perfecting extraction ratios.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://www.linkedin.com/in/danny-sabag-851a0a76" class="btn btn-primary">LinkedIn</a>
+                    <a href="https://github.com/dannysabag" class="btn">GitHub</a>
+                    <a href="/cdn-cgi/l/email-protection#f6929798988f8597949791b6919b979f9ad895999b" class="btn">Get in Touch</a>
+                </div>
+            </div>
+            
+            <div class="coffee-visual">
+                <div class="cup">
+                    <div class="cup-body">
+                        <div class="coffee-fill">
+                            <div class="crema"></div>
+                        </div>
+                    </div>
+                    <div class="handle"></div>
+                    <div class="code-particles">
+                        <div class="particle">{ }</div>
+                        <div class="particle">fn()</div>
+                        <div class="particle">&lt;/&gt;</div>
+                        <div class="particle">[]</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="skills-section">
+            <h2 class="section-title">Tech <span>Stack</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3 class="skill-title">Languages</h3>
+                    <ul class="skill-list">
+                        <li>Go</li>
+                        <li>Java</li>
+                        <li>Python</li>
+                        <li>C#</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3 class="skill-title">Data Systems</h3>
+                    <ul class="skill-list">
+                        <li>SQL Databases</li>
+                        <li>NoSQL</li>
+                        <li>Graph DB (Neo4j)</li>
+                        <li>Big Data</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🏗️</div>
+                    <h3 class="skill-title">Architecture</h3>
+                    <ul class="skill-list">
+                        <li>AWS, GCP, Azure</li>
+                        <li>Distributed Systems</li>
+                        <li>Microservices</li>
+                        <li>Scaling Strategies</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">☕</div>
+                    <h3 class="skill-title">Coffee Tech</h3>
+                    <ul class="skill-list">
+                        <li>Decent DE1 Pro</li>
+                        <li>Espresso Automation</li>
+                        <li>BLE Integration</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-number">11</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">>1M</span>
+                <span class="stat-label">Lines of Code</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">1000+</span>
+                <span class="stat-label">Coffee Experiments</span>
+            </div>
+        </div>
+        
+        <section class="dual-identity">
+            <div class="identity-card">
+                <div class="identity-content">
+                    <div class="identity-label">// BACKEND NINJA</div>
+                    <h2 class="identity-title">Engineering Excellence</h2>
+                    <p class="identity-text">
+                        Senior Staff Engineer with deep expertise in building high-performance backend systems. 
+                        Specializing in distributed architectures, data engineering, and system optimization.
+                    </p>
+                    <div class="identity-highlight">
+                        > Microservices Architecture<br>
+                        > Real-time Data Processing<br>
+                        > Database Optimization<br>
+                        > System Design & Scaling
+                    </div>
+                </div>
+            </div>
+            
+            <div class="identity-card">
+                <div class="identity-content">
+                    <div class="identity-label">// HOME BARISTA</div>
+                    <h2 class="identity-title">Coffee Craftsmanship</h2>
+                    <p class="identity-text">
+                        Passionate about the science and art of espresso. Owner of the Decent DE1 Pro, 
+                        exploring the intersection of automation, precision, and flavor extraction.
+                    </p>
+                    <div class="identity-highlight">
+                        > Espresso Profiling<br>
+                        > Equipment Automation<br>
+                        > Extraction Optimization<br>
+                        > Coffee Technology
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <h2 class="footer-title">Let's Connect</h2>
+            <p class="footer-text">
+                Whether you want to talk distributed systems, espresso profiles, or anything in between.
+            </p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/danny-sabag-851a0a76" class="social-link" aria-label="LinkedIn">in</a>
+                <a href="https://github.com/dannysabag" class="social-link" aria-label="GitHub">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="/cdn-cgi/l/email-protection#85e1e4ebebfcf6e4e7e4e2c5e2e8e4ece9abe6eae8" class="social-link" aria-label="Email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">© 2026 Danny
